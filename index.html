@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Envelope 💌</title>
+
+  <style>
+    body {
+  margin: 0;
+  font-family: sans-serif;
+}
+
+/* Background */
+.sakura-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  background: linear-gradient(to top, #fff0f5, #ffffff);
+}
+
+/* Content */
+.content {
+  position: relative;
+  z-index: 1;
+  padding: 40px;
+}
+
+/* Petal */
+.petal {
+  position: absolute;
+  opacity: 0.85;
+  will-change: transform;
+}
+
+/* Depth layers */
+.petal.far {
+  filter: blur(2px);
+  opacity: 0.5;
+}
+
+.petal.near {
+  filter: blur(0.5px);
+}
+
+/* SVG scaling fix */
+.petal svg {
+  display: block;
+}
+
+/* Animation */
+@keyframes fall {
+  0% {
+    transform: translateY(-10vh) translateX(0) rotate(0deg);
+  }
+  100% {
+    transform: translateY(110vh) translateX(var(--drift)) rotate(360deg);
+  }
+}
+body {
+  
+margin: 0;
+height: 100vh;
+display: flex;
+justify-content: center;
+align-items: center;
+background: #feeis;
+  font-family: 'Playfair Display', serif;
+  letter-spacing: 1px;
+}
+.card {
+  width: 750px;
+height: 550px;
+text-align: center;
+  position: relative;
+  overflow: hidden;
+  animation: float 3s ease-in-out infinite;
+}
+body {
+  
+margin: 0;
+height: 100vh;
+display: flex;
+justify-content: center;
+align-items: center;
+background: #feeis;
+  font-family: 'Playfair Display', serif;
+  letter-spacing: 1px;
+}
+.pic {
+  width: 350px;
+height: 180px;
+text-align: bottom;
+  position: relative;
+  overflow: hidden;
+  animation: float 3s ease-in-out infinite;
+  </style>
+</head>
+
+<body>
+
+  <div class="sakura-bg"></div>
+
+<div class="card">
+           <h1>🌺Happy Birthday🎉</h1>
+  <p>I wish you all the best! I hope all of your dreams come true and that every step you take brings you closer to the life you truly want. Always take care of yourself, keep smiling, and continue being beautiful inside and out.</p>
+
+<p2>No matter what challenges come your way, keep going. Remember that even on difficult days, you are stronger and more capable than you realize.
+
+Even when things get hard, don’t give up. Take things one step at a time and don’t stress too much.<p/2>
+
+<p3>I hope you find happiness in the little things and have more good days than bad. keep chasing your goals, and remember there are people cheering for you.
+
+Enjoy your special day Chloe. </p3>
+   
+  <div class="card">
+           <h1></h1>
+ 
+    <a href="https://imgbb.com/"><img src="https://i.ibb.co/HDVm1dgP/78405fd60875ce0df440030b321a6eaf-1.jpg" alt="78405fd60875ce0df440030b321a6eaf (1)" border="0"></a>
+    
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+  <script>
+   const bg = document.querySelector('.sakura-bg');
+
+/* Sakura petal SVG */
+const petalSVG = `
+<svg viewBox="0 0 32 32">
+  <path d="M16 2 
+           C22 6, 28 8, 26 16
+           C24 24, 18 26, 16 30
+           C14 26, 8 24, 6 16
+           C4 8, 10 6, 16 2Z"
+        fill="url(#g)" />
+  <defs>
+    <radialGradient id="g" cx="50%" cy="40%" r="70%">
+      <stop offset="0%" stop-color="#fff5f7"/>
+      <stop offset="60%" stop-color="#ffc1cc"/>
+      <stop offset="100%" stop-color="#ff8fab"/>
+    </radialGradient>
+  </defs>
+</svg>
+`;
+
+function createPetal() {
+  const petal = document.createElement('div');
+  petal.classList.add('petal');
+
+  // randomly assign depth
+  const isFar = Math.random() > 0.5;
+  petal.classList.add(isFar ? 'far' : 'near');
+
+  petal.innerHTML = petalSVG;
+
+  // horizontal start
+  petal.style.left = Math.random() * 100 + 'vw';
+
+  // size based on depth
+  const size = isFar
+    ? Math.random() * 8 + 6
+    : Math.random() * 12 + 12;
+
+  petal.style.width = size + 'px';
+  petal.style.height = size + 'px';
+
+  // fall speed (far = slower)
+  const duration = isFar
+    ? Math.random() * 6 + 10
+    : Math.random() * 5 + 6;
+
+  // drift (wind)
+  const drift = (Math.random() * 40 - 20) + 'vw';
+  petal.style.setProperty('--drift', drift);
+
+  petal.style.animation = `fall ${duration}s linear`;
+
+  bg.appendChild(petal);
+
+  setTimeout(() => petal.remove(), duration * 1000);
+}
+
+// more natural spawn timing
+setInterval(createPetal, 250);
+  </script>
+
+</body>
+</html>
